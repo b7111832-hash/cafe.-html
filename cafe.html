@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>غلاف نَفَس</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;900&family=Tajawal:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{min-height:100%}
+  body{
+    background:#0b0705;
+    display:grid;place-items:center;
+    min-height:100vh;padding:14px;
+    font-family:'Tajawal','Cairo',Tahoma,sans-serif;
+    overflow-x:hidden;
+  }
+  #stage{position:relative}
+
+  .cover{
+    width:1600px;height:900px;
+    position:absolute;top:0;left:0;
+    transform-origin:top left;
+    border-radius:34px;overflow:hidden;isolation:isolate;
+    background:
+      radial-gradient(900px 700px at 18% 78%, rgba(214,140,70,.30), transparent 65%),
+      radial-gradient(700px 650px at 90% 12%, rgba(255,196,120,.12), transparent 62%),
+      linear-gradient(135deg,#1d120b 0%,#2c1b10 48%,#110a06 100%);
+    box-shadow:0 40px 110px rgba(0,0,0,.75);
+  }
+  .cover::after{
+    content:'';position:absolute;inset:0;z-index:9;pointer-events:none;
+    border-radius:34px;box-shadow:inset 0 0 0 1px rgba(255,220,175,.10);
+  }
+  .rays{
+    position:absolute;inset:-25%;z-index:0;pointer-events:none;
+    background:repeating-conic-gradient(
+      from 195deg at 20% 78%,
+      transparent 0deg 7deg,
+      rgba(255,205,145,.055) 7.2deg 8.2deg,
+      transparent 8.4deg 14deg
+    );
+  }
+  .warm-glow{
+    position:absolute;left:60px;bottom:-160px;width:900px;height:380px;z-index:0;
+    background:radial-gradient(ellipse at center, rgba(235,158,80,.34), transparent 68%);
+    filter:blur(45px);pointer-events:none;
+  }
+  .top-glow{
+    position:absolute;right:120px;top:-120px;width:620px;height:420px;z-index:0;
+    background:radial-gradient(ellipse at center, rgba(255,190,115,.13), transparent 70%);
+    filter:blur(30px);pointer-events:none;
+  }
+
+  /* ===== النص على اليمين ===== */
+  .brand{
+    position:absolute;right:48px;top:50%;
+    transform:translateY(-47%);
+    width:600px;text-align:right;z-index:6;
+  }
+  .badge{
+    display:inline-flex;align-items:center;gap:11px;
+    direction:ltr;
+    padding:12px 24px;border-radius:999px;
+    border:1.5px solid rgba(245,232,213,.24);
+    background:rgba(255,255,255,.055);
+    color:#F5E9D7;
+    font:800 27px/1 'Tajawal','Cairo',sans-serif;
+    letter-spacing:1.2px;
+  }
+  .badge .dot{
+    width:13px;height:13px;border-radius:50%;
+    background:#E8A85C;box-shadow:0 0 16px rgba(232,168,92,.95);
+    display:inline-block;flex:none;
+  }
+  .brand h1{
+    font:900 168px/1.15 'Cairo','Tajawal',sans-serif;
+    direction:rtl;
+    color:#F5E9D7;
+    margin-top:22px;
+    text-shadow:0 26px 55px rgba(0,0,0,.5);
+  }
+  .tagline{
+    font:800 46px/1.35 'Tajawal','Cairo',sans-serif;
+    color:#F5E9D7;margin-top:14px;
+  }
+  .tagline b{color:#E8B36C;font-weight:900}
+  .meta{display:flex;justify-content:flex-start;gap:12px;margin-top:26px}
+  .meta span{
+    padding:9px 19px;border-radius:999px;
+    border:1px solid rgba(245,232,213,.16);
+    background:rgba(255,255,255,.035);
+    color:#D3BFAE;
+    font:700 23px/1 'Tajawal',sans-serif;
+  }
+
+  /* ===== اللابتوب ===== */
+  .laptop{
+    position:absolute;left:62px;top:162px;width:664px;z-index:2;
+    transform:rotate(-2deg);transform-origin:50% 60%;
+  }
+  .lap-frame{
+    background:linear-gradient(155deg,#3c2a1e,#17100b);
+    padding:10px;border-radius:18px;
+    border:1px solid rgba(255,220,175,.16);
+    box-shadow:0 42px 85px rgba(0,0,0,.65), inset 0 1px 0 rgba(255,255,255,.07);
+  }
+  .lap-bar{
+    height:22px;display:flex;align-items:center;gap:6px;
+    padding:0 6px 8px;direction:ltr;
+  }
+  .lap-bar i{width:8px;height:8px;border-radius:50%;background:#5a4030;display:block;flex:none}
+  .lap-bar i:nth-child(1){background:#D97B54}
+  .lap-bar i:nth-child(2){background:#D4A45E}
+  .lap-bar i:nth-child(3){background:#7E9A6E}
+  .lap-bar span{
+    margin-left:auto;font:600 11px/1 'Tajawal',sans-serif;
+    color:#A98C72;background:rgba(255,255,255,.05);
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:999px;padding:3px 10px;
+  }
+  .lap-screen{
+    height:404px;border-radius:10px;overflow:hidden;
+    background:#f7f1e8;color:#2c1d13;
+    direction:rtl;display:flex;flex-direction:column;
+  }
+  .lap-base{
+    width:724px;height:15px;margin-left:-30px;
+    background:linear-gradient(180deg,#3c2a1e,#140d09);
+    border-radius:0 0 18px 18px;
+    box-shadow:0 18px 28px rgba(0,0,0,.5);
+  }
+  .site-nav{
+    height:42px;flex:none;background:#24160e;color:#f5e4cf;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:0 18px;
+  }
+  .site-nav .mini-brand{font-size:15px;font-weight:900}
+  .site-nav .mini-links{display:flex;gap:14px;font-size:12px;opacity:.85}
+  .site-hero{
+    height:196px;flex:none;
+    background:linear-gradient(120deg,#3d2517,#664027);
+    display:flex;align-items:center;justify-content:space-between;
+    padding:0 26px;position:relative;overflow:hidden;
+  }
+  .site-hero::before{
+    content:'';position:absolute;left:-30px;top:-40px;
+    width:240px;height:240px;border-radius:50%;
+    background:radial-gradient(circle,rgba(255,196,125,.25),transparent 70%);
+  }
+  .hero-copy{position:relative;z-index:1}
+  .hero-copy h2{font-size:27px;font-weight:900;color:#fff3e2;line-height:1.35}
+  .hero-copy p{font-size:12px;color:#e3c8a8;margin-top:6px}
+  .hero-copy .mini-btn{
+    display:inline-block;margin-top:13px;
+    background:#e6a85c;color:#25160c;
+    padding:7px 17px;border-radius:999px;
+    font-size:12px;font-weight:800;
+  }
+  .hero-art{
+    width:190px;height:180px;position:relative;z-index:1;
+    border-radius:14px;overflow:hidden;
+    box-shadow:0 14px 28px rgba(0,0,0,.38);
+  }
+  .hero-art img{width:100%;height:100%;object-fit:cover;display:block}
+  .menu-strip{
+    flex:1;background:#f7f1e8;
+    padding:14px 18px;
+    display:grid;grid-template-columns:repeat(3,1fr);gap:12px;
+  }
+  .mcard{
+    background:#fff;border:1px solid #eadac5;border-radius:10px;
+    padding:8px;display:flex;flex-direction:column;align-items:center;text-align:center;
+  }
+  .thumb{
+    width:72px;height:72px;border-radius:50%;
+    overflow:hidden;background:#442713;flex:none;
+  }
+  .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .mcard b{font-size:12px;margin-top:6px;color:#2c1d13}
+  .mcard span{font-size:11px;color:#a76c33;font-weight:800;margin-top:2px}
+
+  /* ===== التابلت ===== */
+  .tablet{
+    position:absolute;left:448px;top:412px;width:310px;height:412px;z-index:3;
+    transform:rotate(3deg);
+  }
+  .tab-frame{
+    height:100%;padding:9px;border-radius:28px;
+    background:linear-gradient(150deg,#3d2b20,#150e0a);
+    border:1px solid rgba(255,220,175,.20);
+    box-shadow:0 38px 72px rgba(0,0,0,.68);
+  }
+  .tab-screen{
+    height:100%;border-radius:20px;overflow:hidden;
+    background:#f7f1e8;color:#2c1d13;direction:rtl;
+    display:flex;flex-direction:column;
+  }
+  .tab-head{background:#24160e;color:#f5e4cf;padding:16px 15px 13px}
+  .tab-head b{font-size:20px;font-weight:900}
+  .tab-head small{display:block;font-size:10px;opacity:.7;margin-top:3px}
+  .tab-list{padding:10px;display:flex;flex-direction:column;gap:9px;flex:1}
+  .item{
+    display:flex;align-items:center;gap:10px;
+    background:#fff;border:1px solid #eadac5;border-radius:10px;padding:7px;
+  }
+  .item .ic{
+    width:46px;height:46px;flex:none;border-radius:50%;
+    overflow:hidden;background:#442713;
+  }
+  .item .ic img{width:100%;height:100%;object-fit:cover;display:block}
+  .item .txt{flex:1}
+  .item .txt b{display:block;font-size:12px}
+  .item .txt small{font-size:10px;color:#9b826c}
+  .item .price{font-size:12px;font-weight:800;color:#a76c33}
+
+  /* ===== الموبايل ===== */
+  .phone{
+    position:absolute;left:722px;top:252px;width:196px;height:420px;z-index:4;
+    transform:rotate(6deg);
+  }
+  .phone-frame{
+    height:100%;padding:8px;border-radius:34px;position:relative;
+    background:linear-gradient(150deg,#3d2b20,#120c09);
+    border:1px solid rgba(255,220,175,.22);
+    box-shadow:0 38px 72px rgba(0,0,0,.72);
+  }
+  .notch{
+    position:absolute;top:13px;left:50%;transform:translateX(-50%);
+    width:62px;height:14px;border-radius:999px;background:#0b0806;z-index:3;
+  }
+  .phone-screen{
+    height:100%;border-radius:26px;overflow:hidden;
+    background:#f7f1e8;color:#2c1d13;direction:rtl;
+  }
+  .ph-hero{
+    height:206px;padding-top:12px;
+    background:
+      linear-gradient(180deg,rgba(30,17,10,.42),rgba(30,17,10,.74)),
+      url('https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=900&h=700&fit=crop&auto=format&q=85') center/cover no-repeat;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    color:#fff3e2;text-align:center;
+  }
+  .ph-hero span{font-size:11px;opacity:.9}
+  .ph-hero b{font-size:20px;font-weight:900;margin-top:4px}
+  .ph-list{padding:10px;display:flex;flex-direction:column;gap:8px}
+  .ph-item{
+    display:flex;justify-content:space-between;align-items:center;
+    background:#fff;border:1px solid #eadac5;border-radius:9px;
+    padding:7px 9px;font-size:11px;
+  }
+  .ph-item b{font-weight:800}
+  .ph-item span{color:#a76c33;font-weight:800}
+</style>
+</head>
+<body>
+
+<div id="stage">
+  <div class="cover" id="cover">
+
+    <div class="rays"></div>
+    <div class="warm-glow"></div>
+    <div class="top-glow"></div>
+
+    <!-- النص على اليمين -->
+    <div class="brand">
+      <div class="badge"><span class="dot"></span> HTML • CSS • JS</div>
+      <h1>نَفَس</h1>
+      <div class="tagline">قالب موقع كافيه ومطعم <b>عربي</b></div>
+      <div class="meta">
+        <span>RTL</span>
+        <span>صفحة واحدة</span>
+        <span>متجاوب</span>
+      </div>
+    </div>
+
+    <!-- اللابتوب -->
+    <div class="laptop">
+      <div class="lap-frame">
+        <div class="lap-bar"><i></i><i></i><i></i><span>معاينة القالب</span></div>
+        <div class="lap-screen">
+          <div class="site-nav">
+            <div class="mini-brand">نَفَس</div>
+            <div class="mini-links"><span>الرئيسية</span><span>المنيو</span><span>تواصل</span></div>
+          </div>
+          <div class="site-hero">
+            <div class="hero-copy">
+              <h2>قهوة معمولة بحب</h2>
+              <p>طازجة كل يوم</p>
+              <span class="mini-btn">تصفح المنيو</span>
+            </div>
+            <div class="hero-art">
+              <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=1200&h=1200&fit=crop&auto=format&q=90" alt="قهوة" loading="eager">
+            </div>
+          </div>
+          <div class="menu-strip">
+            <div class="mcard"><div class="thumb"><img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?w=1000&h=1000&fit=crop&auto=format&q=85" alt="اسبريسو" loading="eager"></div><b>اسبريسو</b><span>60 ج.م</span></div>
+            <div class="mcard"><div class="thumb"><img src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=1000&h=1000&fit=crop&auto=format&q=85" alt="كابتشينو" loading="eager"></div><b>كابتشينو</b><span>80 ج.م</span></div>
+            <div class="mcard"><div class="thumb"><img src="https://images.unsplash.com/photo-1541167760496-1628856ab772?w=1000&h=1000&fit=crop&auto=format&q=85" alt="لاتيه" loading="eager"></div><b>لاتيه</b><span>85 ج.م</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="lap-base"></div>
+    </div>
+
+    <!-- التابلت -->
+    <div class="tablet">
+      <div class="tab-frame">
+        <div class="tab-screen">
+          <div class="tab-head"><b>المنيو</b><small>مشروبات باردة وساخنة</small></div>
+          <div class="tab-list">
+            <div class="item"><div class="ic"><img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?w=1000&h=1000&fit=crop&auto=format&q=85" alt="اسبريسو" loading="eager"></div><div class="txt"><b>اسبريسو</b><small>قهوة عربية</small></div><div class="price">60 ج.م</div></div>
+            <div class="item"><div class="ic"><img src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=1000&h=1000&fit=crop&auto=format&q=85" alt="كابتشينو" loading="eager"></div><div class="txt"><b>كابتشينو</b><small>رغوة كريمية</small></div><div class="price">80 ج.م</div></div>
+            <div class="item"><div class="ic"><img src="https://images.unsplash.com/photo-1541167760496-1628856ab772?w=1000&h=1000&fit=crop&auto=format&q=85" alt="لاتيه" loading="eager"></div><div class="txt"><b>لاتيه</b><small>لبن كريمي</small></div><div class="price">85 ج.م</div></div>
+            <div class="item"><div class="ic"><img src="https://images.unsplash.com/photo-1578303512597-81e6cc155b3e?w=1000&h=1000&fit=crop&auto=format&q=85" alt="موكا" loading="eager"></div><div class="txt"><b>موكا</b><small>شوكولاتة داكنة</small></div><div class="price">95 ج.م</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- الموبايل -->
+    <div class="phone">
+      <div class="phone-frame">
+        <div class="notch"></div>
+        <div class="phone-screen">
+          <div class="ph-hero">
+            <span>قهوة معمولة بحب</span>
+            <b>نَفَس</b>
+          </div>
+          <div class="ph-list">
+            <div class="ph-item"><b>اسبريسو</b><span>60 ج.م</span></div>
+            <div class="ph-item"><b>لاتيه</b><span>85 ج.م</span></div>
+            <div class="ph-item"><b>فرابتشينو</b><span>110 ج.م</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  const cover = document.getElementById('cover');
+  const stage = document.getElementById('stage');
+  function fitCover(){
+    const s = Math.min((window.innerWidth - 28) / 1600, (window.innerHeight - 28) / 900, 1);
+    stage.style.width = (1600 * s) + 'px';
+    stage.style.height = (900 * s) + 'px';
+    cover.style.transform = 'scale(' + s + ')';
+  }
+  fitCover();
+  window.addEventListener('resize', fitCover);
+</script>
+
+</body>
+</html>
